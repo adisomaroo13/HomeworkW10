@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Homework Week 10</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+  <style>
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff}
+    .page{max-width:1200px;margin:0 auto;padding:16px}
+    h1{margin:8px 0 16px;font-size:22px;text-align:center}
+    h2{margin:16px 0 8px;font-size:18px}
+    .vis{min-height:420px}
+    .caption{color:#6b7280;font-size:13px;margin-top:6px}
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <h1>Clean Electricity (Map) & Coal Units (Interactive)</h1>
+
+    <section>
+      <h2>Clean electricity share by country (2024)</h2>
+      <div id="map" class="vis"></div>
+    </section>
+
+    <section>
+      <h2>Coal plant unit size vs commissioning year</h2>
+      <div id="coal" class="vis"></div>
+    </section>
+  </div>
+
+  <script>
+    const MAP_SPEC  = "https://raw.githubusercontent.com/adisomaroo13/HomeworkW10/main/w9hw.vg.json";
+    const COAL_SPEC = "https://raw.githubusercontent.com/adisomaroo13/HomeworkW10/main/coal_interactive.vg.json";
+
+    vegaEmbed("#map", MAP_SPEC,  { actions:false, renderer:"canvas" }).catch(console.error);
+    vegaEmbed("#coal", COAL_SPEC, { actions:false, renderer:"canvas" }).catch(console.error);
+  </script>
+</body>
+</html>
